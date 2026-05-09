@@ -1,65 +1,76 @@
-import { ArrowUpDown, Users, Settings, Clock, ShoppingCart, CheckCircle } from "lucide-react";
-import { ProductHero } from "@/components/product/ProductHero";
-import { ProductFeatures, type FeatureCard } from "@/components/product/ProductFeatures";
-import { ProductCTA } from "@/components/product/ProductCTA";
+import { Split, Calculator, Users, Settings, Clock, Shield, ChartColumn } from "lucide-react";
+import { ProductGradientHero } from "@/components/product/ProductGradientHero";
+import { ProductFeatureCards, type FeatureCardItem } from "@/components/product/ProductFeatureCards";
+import { SplitUseCases } from "@/components/product/SplitUseCases";
+import { SplitBenefits } from "@/components/product/SplitBenefits";
+import { ProductSolidCTA } from "@/components/product/ProductSolidCTA";
 
-const cards: FeatureCard[] = [
+const cards: FeatureCardItem[] = [
   {
-    icon: ArrowUpDown,
+    icon: Calculator,
+    gradient: "from-primary to-primary/80",
     title: "Divisão Automática",
-    description: "Defina regras e divida valores automaticamente no momento do pagamento, sem intervenção manual.",
+    description: "Defina regras e divida valores automaticamente no momento do pagamento, sem intervenção manual",
   },
   {
     icon: Users,
+    gradient: "from-secondary to-secondary/80",
     title: "Múltiplos Destinatários",
-    description: "Distribua para quantos recebedores precisar em uma única transação, com valores fixos ou percentuais.",
+    description: "Distribua para quantos recebedores precisar em uma única transação, com valores fixos ou percentuais",
   },
   {
     icon: Settings,
+    gradient: "from-primary to-secondary",
     title: "Regras Flexíveis",
-    description: "Configure divisões por porcentagem, valor fixo ou combinações de ambos por transação.",
+    description: "Configure divisões por porcentagem, valor fixo ou combinações de ambos por transação",
   },
   {
     icon: Clock,
+    gradient: "from-secondary to-primary",
     title: "Histórico Completo",
-    description: "Acesse o registro detalhado de todas as divisões realizadas, com filtros e exportação.",
+    description: "Acesse o registro detalhado de todas as divisões realizadas, com filtros e exportação",
   },
   {
-    icon: ShoppingCart,
-    title: "Pronto para Marketplace",
-    description: "Estrutura ideal para plataformas que precisam repassar valores a vendedores e parceiros.",
+    icon: Shield,
+    gradient: "from-primary/80 to-secondary/80",
+    title: "Segurança e Compliance",
+    description: "Todos os repasses são processados com máxima segurança e em conformidade com regulações",
   },
   {
-    icon: CheckCircle,
-    title: "Conciliação Simplificada",
-    description: "Cada parte recebe um extrato individual, facilitando a conciliação financeira de todos os envolvidos.",
+    icon: ChartColumn,
+    gradient: "from-secondary/80 to-primary/80",
+    title: "Relatórios Detalhados",
+    description: "Dashboards completos de performance, volume de repasses e conciliação financeira",
   },
 ];
 
 export default function SplitPagamentosPage() {
   return (
     <>
-      <ProductHero
-        badge="Split de Pagamentos"
-        title={
-          <>
-            Divida pagamentos de forma{" "}
-            <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-              automática
-            </span>{" "}
-            e inteligente
-          </>
-        }
-        description="Distribua valores entre múltiplos destinatários com regras personalizadas no momento do pagamento. Ideal para marketplaces, franquias e plataformas."
+      <ProductGradientHero
+        h1Line1="Split de"
+        h1Span="Pagamentos"
+        description="Distribua valores entre múltiplos destinatários com regras personalizadas no momento do pagamento. Ideal para marketplaces, franquias e plataformas que precisam automatizar repasses."
+        primaryBtnLabel="Solicitar Demonstração"
+        secondaryBtn={{ kind: "button", label: "Ver demonstração" }}
+        cardIcon={Split}
+        features={[
+          { icon: Calculator, label: "Divisão automática" },
+          { icon: Users, label: "Múltiplos destinatários" },
+          { icon: Settings, label: "Regras flexíveis" },
+        ]}
       />
-      <ProductFeatures
-        title="Recursos e Funcionalidades"
-        description="Uma solução robusta de split para negócios que precisam distribuir receita entre múltiplos parceiros."
+      <ProductFeatureCards
+        title="Recursos Avançados"
+        description="Uma solução robusta de split para negócios que precisam distribuir receita entre múltiplos parceiros"
         cards={cards}
       />
-      <ProductCTA
-        title="Automatize a divisão dos seus pagamentos"
+      <SplitUseCases />
+      <SplitBenefits />
+      <ProductSolidCTA
+        title="Simplifique seus Repasses Hoje"
         description="Configure suas regras de split e elimine o retrabalho de distribuição manual de receitas."
+        btnLabel="Começar Agora"
       />
     </>
   );
