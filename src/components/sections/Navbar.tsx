@@ -49,7 +49,7 @@ export function Navbar() {
             Entrar
           </a>
           <a
-            href={whatsappUrl("talkToExpert")}
+            href={whatsappUrl("specialist", "talkToExpert")}
             target="_blank"
             rel="noopener noreferrer"
             className={cn(buttonVariants({ size: "sm" }))}
@@ -99,7 +99,7 @@ export function Navbar() {
               Entrar
             </a>
             <a
-              href={whatsappUrl("talkToExpert")}
+              href={whatsappUrl("specialist", "talkToExpert")}
               target="_blank"
               rel="noopener noreferrer"
               className={cn(buttonVariants({ size: "sm" }))}

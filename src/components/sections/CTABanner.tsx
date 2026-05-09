@@ -33,7 +33,7 @@ export function CTABanner() {
 
           <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a
-              href={whatsappUrl("startNow")}
+              href={whatsappUrl("sales", "startNow")}
               target="_blank"
               rel="noopener noreferrer"
               className={cn(buttonVariants({ variant: "whiteSolid", size: "lg" }), "py-4")}
@@ -42,7 +42,7 @@ export function CTABanner() {
               <ArrowRight className="h-4 w-4" />
             </a>
             <a
-              href={whatsappUrl("talkToSales")}
+              href={whatsappUrl("sales", "talkToSales")}
               target="_blank"
               rel="noopener noreferrer"
               className={cn(buttonVariants({ variant: "whiteOutline", size: "lg" }), "py-4")}

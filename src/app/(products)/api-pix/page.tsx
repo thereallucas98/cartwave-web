@@ -1,66 +1,61 @@
-import { Zap, Shield, Clock, RefreshCw, ArrowUpDown, QrCode } from "lucide-react";
-import { ProductHero } from "@/components/product/ProductHero";
+import { Zap, QrCode, Bell, Shield, BarChart, Code2 } from "lucide-react";
+import { ApiPixHero } from "@/components/product/ApiPixHero";
 import { ProductFeatures, type FeatureCard } from "@/components/product/ProductFeatures";
-import { ProductCTA } from "@/components/product/ProductCTA";
+import { ApiPixAdvantages } from "@/components/product/ApiPixAdvantages";
+import { ApiPixDocs } from "@/components/product/ApiPixDocs";
+import { ApiPixCTA } from "@/components/product/ApiPixCTA";
 
 const cards: FeatureCard[] = [
   {
     icon: Zap,
-    title: "Processamento em Tempo Real",
-    description: "Transações Pix confirmadas em segundos, com notificação imediata via webhook.",
+    title: "Pagamentos Instantâneos",
+    description:
+      "Processe pagamentos Pix em tempo real, 24 horas por dia, 7 dias por semana, incluindo finais de semana e feriados.",
   },
   {
     icon: QrCode,
     title: "QR Code Dinâmico",
-    description: "Gere QR Codes com valor, descrição e expiração personalizados para cada cobrança.",
+    description:
+      "Gere QR Codes únicos para cada transação com valores específicos e informações personalizadas.",
   },
   {
-    icon: Clock,
-    title: "Disponível 24/7",
-    description: "Opere sem interrupções. Nossa infraestrutura garante disponibilidade total, inclusive feriados.",
-  },
-  {
-    icon: ArrowUpDown,
-    title: "Cash IN e Cash OUT",
-    description: "Receba e envie Pix com uma única integração. Suporte a transferências em lote.",
-  },
-  {
-    icon: RefreshCw,
-    title: "Conciliação Automática",
-    description: "Reconcilie transações automaticamente e elimine o trabalho manual de conferência.",
+    icon: Bell,
+    title: "Webhooks em Tempo Real",
+    description:
+      "Receba notificações instantâneas sobre o status dos pagamentos diretamente na sua aplicação.",
   },
   {
     icon: Shield,
-    title: "Segurança e Compliance",
-    description: "Certificações BACEN, criptografia ponta a ponta e monitoramento antifraude em tempo real.",
+    title: "Segurança Avançada",
+    description:
+      "Criptografia de ponta a ponta e conformidade com os padrões de segurança do Banco Central.",
+  },
+  {
+    icon: BarChart,
+    title: "Relatórios Detalhados",
+    description:
+      "Acompanhe todas as transações com relatórios completos e dados em tempo real para análise.",
+  },
+  {
+    icon: Code2,
+    title: "Documentação Completa",
+    description:
+      "Documentação técnica detalhada com exemplos de código e guias de integração passo a passo.",
   },
 ];
 
 export default function ApiPixPage() {
   return (
     <>
-      <ProductHero
-        badge="API de Pix"
-        title={
-          <>
-            A API de{" "}
-            <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-              Pix
-            </span>{" "}
-            mais robusta do mercado
-          </>
-        }
-        description="Operações de Cash IN e Cash OUT com a API Pix mais completa, documentada e confiável do Brasil. Integre em horas, não em semanas."
-      />
+      <ApiPixHero />
       <ProductFeatures
-        title="Recursos e Funcionalidades"
-        description="Tudo que você precisa para oferecer uma experiência de pagamento Pix completa aos seus clientes."
+        title="Recursos da nossa API de Pix"
+        description="Uma API completa e robusta para todas as suas necessidades de pagamento via Pix"
         cards={cards}
       />
-      <ProductCTA
-        title="Pronto para integrar o Pix?"
-        description="Comece em minutos com nossa documentação completa e suporte técnico dedicado durante toda a integração."
-      />
+      <ApiPixAdvantages />
+      <ApiPixDocs />
+      <ApiPixCTA />
     </>
   );
 }

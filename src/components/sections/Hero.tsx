@@ -61,7 +61,7 @@ export function Hero() {
 
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
             <a
-              href={whatsappUrl("startNow")}
+              href={whatsappUrl("sales", "startNow")}
               target="_blank"
               rel="noopener noreferrer"
               className={cn(buttonVariants({ size: "lg" }))}
@@ -70,7 +70,7 @@ export function Hero() {
               <ArrowRight className="h-4 w-4" />
             </a>
             <a
-              href={whatsappUrl("talkToSales")}
+              href={whatsappUrl("sales", "talkToSales")}
               target="_blank"
               rel="noopener noreferrer"
               className={cn(buttonVariants({ variant: "outline", size: "lg" }))}
