@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: hsl(0 0% 100%);
+  --color-foreground: hsl(194 65% 24%);
+
+  --color-primary: hsl(158 67% 53%);
+  --color-primary-foreground: hsl(0 0% 100%);
+
+  --color-secondary: hsl(194 65% 24%);
+  --color-secondary-foreground: hsl(0 0% 100%);
+
+  --color-muted: hsl(158 100% 96%);
+  --color-muted-foreground: hsl(194 40% 40%);
+
+  --color-accent: hsl(158 100% 96%);
+  --color-accent-foreground: hsl(194 65% 24%);
+
+  --color-card: hsl(0 0% 100%);
+  --color-card-foreground: hsl(194 65% 24%);
+
+  --color-border: hsl(158 30% 85%);
+  --color-ring: hsl(158 67% 53%);
+
+  --color-destructive: hsl(0 84.2% 60.2%);
+
+  --radius: 0.75rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+
+  --shadow-hero: 0 25px 50px -12px hsl(194 65% 24% / 0.15);
+  --shadow-card: 0 4px 12px -4px hsl(194 65% 24% / 0.08);
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: var(--color-primary);
+    color: var(--color-primary-foreground);
+  }
+}
+
+/* ─── Scroll animations ─── */
+@keyframes cwFadeInUp {
+  from { opacity: 0; transform: translateY(1.5rem); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes cwFadeInLeft {
+  from { opacity: 0; transform: translateX(-2rem); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes cwFadeInRight {
+  from { opacity: 0; transform: translateX(2rem); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Hero — CSS-only, no JS required */
+.anim-hero-text {
+  animation: cwFadeInUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+}
+.anim-hero-visual {
+  animation: cwFadeInUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
+}
+@media (min-width: 1024px) {
+  .anim-hero-text  { animation-name: cwFadeInLeft; }
+  .anim-hero-visual { animation-name: cwFadeInRight; }
+}
+
+/* IntersectionObserver-driven animations */
+[data-animate] {
+  opacity: 0;
+  transform: translateY(1.5rem);
+  transition:
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (min-width: 1024px) {
+  [data-animate="left"]  { transform: translateX(-2rem); }
+  [data-animate="right"] { transform: translateX(2rem); }
+}
+[data-animate].in-view {
+  opacity: 1;
+  transform: none;
+}
