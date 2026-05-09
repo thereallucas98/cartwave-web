@@ -2,6 +2,7 @@ import {
   Users, UserPlus, DollarSign, ChartColumn,
   Link, Target, Gift, TrendingUp,
 } from "lucide-react";
+import { whatsappUrl } from "@/utils";
 import { ProductGradientHero } from "@/components/product/ProductGradientHero";
 import { ProductFeatureCards, type FeatureCardItem } from "@/components/product/ProductFeatureCards";
 import { ProductSteps } from "@/components/product/ProductSteps";
@@ -55,7 +56,7 @@ export default function IndicaGanhaPage() {
         h1Span="Indique e Ganhe"
         description="Cresça sua base de clientes organicamente com nosso programa de indicações completo. Transforme seus usuários em embaixadores da sua marca e gere receita através de indicações."
         primaryBtnLabel="Implementar Programa"
-        secondaryBtn={{ kind: "button", label: "Ver demonstração" }}
+        secondaryBtn={{ kind: "link", href: whatsappUrl("specialist", "talkToExpert"), label: "Ver demonstração" }}
         cardIcon={Users}
         features={[
           { icon: UserPlus, label: "Crescimento orgânico" },

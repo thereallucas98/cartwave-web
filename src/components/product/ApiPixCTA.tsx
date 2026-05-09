@@ -1,6 +1,5 @@
 import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/utils";
-import { EXTERNAL_URLS } from "@/constants";
+import { cn, whatsappUrl } from "@/utils";
 
 export function ApiPixCTA() {
   return (
@@ -19,13 +18,17 @@ export function ApiPixCTA() {
 
           <div className="flex flex-col justify-center gap-4 sm:flex-row">
             <a
-              href={EXTERNAL_URLS.register}
+              href={whatsappUrl("specialist", "talkToExpert")}
+              target="_blank"
+              rel="noopener noreferrer"
               className={cn(buttonVariants({ variant: "whiteSolid" }), "px-8")}
             >
               Criar Conta Grátis
             </a>
             <a
-              href={EXTERNAL_URLS.docs}
+              href={whatsappUrl("specialist", "talkToExpert")}
+              target="_blank"
+              rel="noopener noreferrer"
               className={cn(buttonVariants({ variant: "whiteSolid" }), "px-8")}
             >
               Ver Documentação

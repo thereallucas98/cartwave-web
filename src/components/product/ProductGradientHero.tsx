@@ -1,4 +1,5 @@
 import { ArrowRight, type LucideIcon } from "lucide-react";
+import { whatsappUrl } from "@/utils";
 
 type Feature = { icon: LucideIcon; label: string };
 
@@ -41,13 +42,15 @@ export function ProductGradientHero({
             </h1>
             <p className="mb-8 text-lg text-muted-foreground">{description}</p>
             <div className="flex flex-col gap-4 sm:flex-row">
-              <button
-                type="submit"
+              <a
+                href={whatsappUrl("specialist", "talkToExpert")}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-[10px] bg-primary px-8 text-sm font-medium text-primary-foreground transition-all hover:bg-primary/90"
               >
                 {primaryBtnLabel}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </button>
+              </a>
               {secondaryBtn.kind === "link" ? (
                 <a
                   href={secondaryBtn.href}

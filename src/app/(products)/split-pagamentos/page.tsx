@@ -1,4 +1,5 @@
 import { Split, Calculator, Users, Settings, Clock, Shield, ChartColumn, DollarSign } from "lucide-react";
+import { whatsappUrl } from "@/utils";
 import { ProductGradientHero } from "@/components/product/ProductGradientHero";
 import { ProductFeatureCards, type FeatureCardItem } from "@/components/product/ProductFeatureCards";
 import { SplitUseCases } from "@/components/product/SplitUseCases";
@@ -52,7 +53,7 @@ export default function SplitPagamentosPage() {
         h1Span="Pagamentos"
         description="Distribua valores entre múltiplos destinatários com regras personalizadas no momento do pagamento. Ideal para marketplaces, franquias e plataformas que precisam automatizar repasses."
         primaryBtnLabel="Solicitar Demonstração"
-        secondaryBtn={{ kind: "button", label: "Ver demonstração" }}
+        secondaryBtn={{ kind: "link", href: whatsappUrl("specialist", "talkToExpert"), label: "Ver demonstração" }}
         cardIcon={Split}
         features={[
           { icon: Calculator, label: "Divisão automática" },

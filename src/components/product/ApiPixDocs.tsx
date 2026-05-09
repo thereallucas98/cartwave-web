@@ -62,9 +62,14 @@ export function ApiPixDocs() {
               </div>
             </div>
             <div className="p-6 pt-0">
-              <button className={cardBtnClass}>
+              <a
+                href={whatsappUrl("specialist", "talkToExpert")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={cardBtnClass}
+              >
                 Ver Referência
-              </button>
+              </a>
             </div>
           </div>
 

@@ -1,4 +1,5 @@
 import { ShoppingCart, Palette, CreditCard, Smartphone, TrendingUp, Shield, Zap } from "lucide-react";
+import { whatsappUrl } from "@/utils";
 import { ProductGradientHero } from "@/components/product/ProductGradientHero";
 import { ProductFeatureCards, type FeatureCardItem } from "@/components/product/ProductFeatureCards";
 import { CheckoutCustomization } from "@/components/product/CheckoutCustomization";
@@ -53,7 +54,7 @@ export default function CheckoutPage() {
         h1Span="Customizável"
         description="Crie experiências de pagamento únicas com nosso checkout totalmente personalizável. Design flexível, múltiplos métodos de pagamento e otimização para conversão."
         primaryBtnLabel="Criar Checkout"
-        secondaryBtn={{ kind: "button", label: "Ver exemplos" }}
+        secondaryBtn={{ kind: "link", href: whatsappUrl("specialist", "talkToExpert"), label: "Ver exemplos" }}
         cardIcon={ShoppingCart}
         features={[
           { icon: Palette, label: "Design flexível" },

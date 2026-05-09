@@ -1,6 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/utils";
+import { cn, whatsappUrl } from "@/utils";
 
 type Props = {
   title: string;
@@ -17,13 +17,15 @@ export function ProductSolidCTA({ title, description, btnLabel }: Props) {
 
         <p className="mx-auto mb-8 max-w-2xl text-lg opacity-90">{description}</p>
 
-        <button
-          type="submit"
+        <a
+          href={whatsappUrl("specialist", "talkToExpert")}
+          target="_blank"
+          rel="noopener noreferrer"
           className={cn(buttonVariants({ variant: "whiteSolid" }), "px-8")}
         >
           {btnLabel}
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
-        </button>
+        </a>
 
       </div>
     </section>

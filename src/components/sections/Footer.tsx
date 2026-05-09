@@ -1,32 +1,50 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { ArrowRight, MapPin, Phone, Mail, FileText } from "lucide-react";
 import { Logo } from "@/components/Logo";
+import { whatsappUrl } from "@/utils";
 
 const productLinks = [
-  { label: "API de Pix", href: "#produtos" },
-  { label: "Emissão de Boletos", href: "#produtos" },
-  { label: "Split de Pagamentos", href: "#produtos" },
-  { label: "Checkout Customizável", href: "#produtos" },
-  { label: "Indique e Ganhe", href: "#produtos" },
+  { label: "API de Pix", href: "/api-pix" },
+  { label: "Emissão de Boletos", href: "/boletos" },
+  { label: "Split de Pagamentos", href: "/split-pagamentos" },
+  { label: "Checkout Customizável", href: "/checkout" },
+  { label: "Indique e Ganhe", href: "/indica-ganha" },
 ];
 
 const companyLinks = [
-  { label: "Sobre nós", href: "#" },
-  { label: "Carreira", href: "#" },
-  { label: "Imprensa", href: "#" },
-  { label: "Blog", href: "#" },
-  { label: "Parceiros", href: "#" },
-  { label: "Contato", href: "#contato" },
+  { label: "Sobre nós", href: "https://www.linkedin.com/company/cartwave-hub/about/" },
+  { label: "Carreira", href: "https://www.linkedin.com/company/cartwave-hub/jobs/" },
+  { label: "Imprensa", href: "https://www.linkedin.com/company/cartwave-hub/posts/" },
+  { label: "Blog", href: "https://www.linkedin.com/company/cartwave-hub/posts/?feedView=articles" },
+  { label: "Parceiros", href: "https://www.linkedin.com/company/cartwave-hub/people/" },
+  { label: "Contato", href: whatsappUrl("specialist", "talkToExpert") },
 ];
 
 const contactItems = [
-  { icon: MapPin, text: "Goiânia-GO - Brasil" },
-  { icon: Phone, text: "+55 62 92002-8202" },
-  { icon: Mail, text: "atendimento@checkoutcartwave.com.br" },
-  { icon: Mail, text: "ouvidoria@checkoutcartwave.com.br" },
-  { icon: FileText, text: "CNPJ: 33.207.641/0001-70" },
+  {
+    icon: MapPin,
+    text: "Goiânia-GO - Brasil",
+    href: "https://maps.google.com/?q=Goi%C3%A2nia,GO,Brasil",
+  },
+  { icon: Phone, text: "+55 62 92002-8202", href: "tel:+556292002-8202" },
+  {
+    icon: Mail,
+    text: "atendimento@checkoutcartwave.com.br",
+    href: "mailto:atendimento@checkoutcartwave.com.br",
+  },
+  {
+    icon: Mail,
+    text: "ouvidoria@checkoutcartwave.com.br",
+    href: "mailto:ouvidoria@checkoutcartwave.com.br",
+  },
+  {
+    icon: FileText,
+    text: "CNPJ: 33.207.641/0001-70",
+    href: "https://cnpj.biz/33207641000170",
+  },
 ];
 
 function SocialIcon({ href, label, d }: { href: string; label: string; d: string }) {
@@ -70,10 +88,17 @@ export function Footer() {
               completas e seguras para empresas de todos os portes.
             </p>
             <ul className="mt-6 flex flex-col gap-3">
-              {contactItems.map(({ icon: Icon, text }) => (
+              {contactItems.map(({ icon: Icon, text, href }) => (
                 <li key={text} className="flex items-start gap-2 text-xs text-white/70">
                   <Icon className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-                  <span>{text}</span>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transition-colors duration-200 hover:text-primary"
+                  >
+                    {text}
+                  </a>
                 </li>
               ))}
             </ul>
@@ -85,9 +110,9 @@ export function Footer() {
             <ul className="mt-4 flex flex-col gap-3 text-sm text-white/70">
               {productLinks.map((l) => (
                 <li key={l.label}>
-                  <a href={l.href} className="transition-colors duration-200 hover:text-primary">
+                  <Link href={l.href} className="transition-colors duration-200 hover:text-primary">
                     {l.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -99,7 +124,12 @@ export function Footer() {
             <ul className="mt-4 flex flex-col gap-3 text-sm text-white/70">
               {companyLinks.map((l) => (
                 <li key={l.label}>
-                  <a href={l.href} className="transition-colors duration-200 hover:text-primary">
+                  <a
+                    href={l.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transition-colors duration-200 hover:text-primary"
+                  >
                     {l.label}
                   </a>
                 </li>
