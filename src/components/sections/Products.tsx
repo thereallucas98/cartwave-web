@@ -22,6 +22,7 @@ const products: ProductCardProps[] = [
       "Webhooks em tempo real",
       "Conciliação automática",
     ],
+    href: "/api-pix",
   },
   {
     icon: Wallet,
@@ -34,6 +35,7 @@ const products: ProductCardProps[] = [
       "Juros e multa",
       "API REST",
     ],
+    href: "/boletos",
   },
   {
     icon: Users,
@@ -46,6 +48,7 @@ const products: ProductCardProps[] = [
       "Links personalizados",
       "Relatórios detalhados",
     ],
+    href: "/indica-ganha",
   },
   {
     icon: ArrowUpDown,
@@ -58,6 +61,7 @@ const products: ProductCardProps[] = [
       "Regras flexíveis",
       "Histórico completo",
     ],
+    href: "/split-pagamentos",
   },
   {
     icon: ShoppingCart,
@@ -70,6 +74,7 @@ const products: ProductCardProps[] = [
       "Mobile first",
       "Conversão otimizada",
     ],
+    href: "/checkout",
   },
 ];
 

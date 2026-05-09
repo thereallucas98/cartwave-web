@@ -1,5 +1,6 @@
 import { ArrowRight, CircleCheckBig, MessageCircle } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { cn, whatsappUrl } from "@/utils";
 import { DashboardMockup } from "@/components/DashboardMockup";
 
 const checkpoints = [
@@ -59,14 +60,24 @@ export function Hero() {
           </ul>
 
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-            <Button size="lg">
+            <a
+              href={whatsappUrl("startNow")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(buttonVariants({ size: "lg" }))}
+            >
               Começar agora
               <ArrowRight className="h-4 w-4" />
-            </Button>
-            <Button size="lg" variant="outline">
+            </a>
+            <a
+              href={whatsappUrl("talkToSales")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(buttonVariants({ variant: "outline", size: "lg" }))}
+            >
               <MessageCircle className="h-4 w-4" />
               Falar com vendas
-            </Button>
+            </a>
           </div>
         </div>
 

@@ -1,6 +1,7 @@
 import { ArrowRight, MessageCircle } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { AnimateIn } from "@/components/AnimateIn";
+import { cn, whatsappUrl } from "@/utils";
 
 const features = [
   {
@@ -31,14 +32,24 @@ export function CTABanner() {
           </p>
 
           <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Button size="lg" variant="whiteSolid" className="py-4">
+            <a
+              href={whatsappUrl("startNow")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(buttonVariants({ variant: "whiteSolid", size: "lg" }), "py-4")}
+            >
               Começar agora
               <ArrowRight className="h-4 w-4" />
-            </Button>
-            <Button size="lg" variant="whiteOutline" className="py-4">
+            </a>
+            <a
+              href={whatsappUrl("talkToSales")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(buttonVariants({ variant: "whiteOutline", size: "lg" }), "py-4")}
+            >
               <MessageCircle className="h-4 w-4" />
               Falar com vendas
-            </Button>
+            </a>
           </div>
         </AnimateIn>
 

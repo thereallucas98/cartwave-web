@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { cn } from "@/lib/utils";
+import { cn, whatsappUrl } from "@/utils";
 import { Logo } from "@/components/Logo";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { EXTERNAL_URLS } from "@/constants";
 import { AnimatedHamburger } from "@/components/AnimatedHamburger";
 
 const links = [
@@ -39,10 +40,22 @@ export function Navbar() {
         </nav>
 
         <div className="hidden items-center gap-2 md:flex">
-          <Button variant="ghost" size="sm">
+          <a
+            href={EXTERNAL_URLS.login}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn(buttonVariants({ variant: "ghost", size: "sm" }))}
+          >
             Entrar
-          </Button>
-          <Button size="sm">Fale com um especialista</Button>
+          </a>
+          <a
+            href={whatsappUrl("talkToExpert")}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn(buttonVariants({ size: "sm" }))}
+          >
+            Fale com um especialista
+          </a>
         </div>
 
         <div className="md:hidden">
@@ -77,10 +90,22 @@ export function Navbar() {
             </a>
           ))}
           <div className="mt-2 flex flex-col gap-2 border-t border-border pt-3">
-            <Button variant="outline" size="sm">
+            <a
+              href={EXTERNAL_URLS.login}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(buttonVariants({ variant: "outline", size: "sm" }))}
+            >
               Entrar
-            </Button>
-            <Button size="sm">Fale com um especialista</Button>
+            </a>
+            <a
+              href={whatsappUrl("talkToExpert")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(buttonVariants({ size: "sm" }))}
+            >
+              Fale com um especialista
+            </a>
           </div>
         </nav>
       </div>
