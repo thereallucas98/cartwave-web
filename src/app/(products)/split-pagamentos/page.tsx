@@ -1,4 +1,4 @@
-import { Split, Calculator, Users, Settings, Clock, Shield, ChartColumn } from "lucide-react";
+import { Split, Calculator, Users, Settings, Clock, Shield, ChartColumn, DollarSign } from "lucide-react";
 import { ProductGradientHero } from "@/components/product/ProductGradientHero";
 import { ProductFeatureCards, type FeatureCardItem } from "@/components/product/ProductFeatureCards";
 import { SplitUseCases } from "@/components/product/SplitUseCases";
@@ -66,7 +66,21 @@ export default function SplitPagamentosPage() {
         cards={cards}
       />
       <SplitUseCases />
-      <SplitBenefits />
+      <SplitBenefits
+        title="Benefícios do Split"
+        advantages={[
+          "Redução de erros em repasses manuais",
+          "Escalabilidade para milhares de transações",
+          "Conformidade com regulações financeiras",
+          "Integração simples via API REST",
+          "Suporte a múltiplas moedas",
+          "Conciliação automática",
+        ]}
+        metrics={[
+          { icon: DollarSign, value: "100%", label: "Automação nos repasses", colorVariant: "primary" },
+          { icon: Shield, value: "Zero", label: "Erros de conciliação", colorVariant: "secondary" },
+        ]}
+      />
       <ProductSolidCTA
         title="Simplifique seus Repasses Hoje"
         description="Configure suas regras de split e elimine o retrabalho de distribuição manual de receitas."

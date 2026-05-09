@@ -1,65 +1,92 @@
-import { Sliders, CreditCard, Smartphone, TrendingUp, BarChart, Globe } from "lucide-react";
-import { ProductHero } from "@/components/product/ProductHero";
-import { ProductFeatures, type FeatureCard } from "@/components/product/ProductFeatures";
-import { ProductCTA } from "@/components/product/ProductCTA";
+import { ShoppingCart, Palette, CreditCard, Smartphone, TrendingUp, Shield, Zap } from "lucide-react";
+import { ProductGradientHero } from "@/components/product/ProductGradientHero";
+import { ProductFeatureCards, type FeatureCardItem } from "@/components/product/ProductFeatureCards";
+import { CheckoutCustomization } from "@/components/product/CheckoutCustomization";
+import { CheckoutPaymentMethods } from "@/components/product/CheckoutPaymentMethods";
+import { SplitBenefits } from "@/components/product/SplitBenefits";
+import { ProductSolidCTA } from "@/components/product/ProductSolidCTA";
 
-const cards: FeatureCard[] = [
+const cards: FeatureCardItem[] = [
   {
-    icon: Sliders,
-    title: "Design Totalmente Flexível",
-    description: "Personalize cores, fontes e layout para que o checkout seja uma extensão da sua marca.",
+    icon: Palette,
+    gradient: "from-primary to-primary/80",
+    title: "Design Flexível",
+    description: "Personalize cores, fontes, layout e elementos visuais para combinar com sua marca",
   },
   {
     icon: CreditCard,
-    title: "Múltiplos Métodos de Pagamento",
-    description: "Pix, boleto, cartão de crédito e débito em um único checkout integrado.",
+    gradient: "from-secondary to-secondary/80",
+    title: "Múltiplos Métodos",
+    description: "Pix, cartão de crédito/débito, boleto e carteiras digitais em um só lugar",
   },
   {
     icon: Smartphone,
+    gradient: "from-primary to-secondary",
     title: "Mobile First",
-    description: "Experiência otimizada para dispositivos móveis onde a maioria das compras acontece.",
+    description: "Otimizado para dispositivos móveis com experiência fluida em qualquer tela",
   },
   {
     icon: TrendingUp,
+    gradient: "from-secondary to-primary",
     title: "Conversão Otimizada",
-    description: "Fluxo reduzido de etapas, preenchimento automático e UX validada para maximizar conversões.",
+    description: "Features especializadas para aumentar a taxa de conversão de pagamentos",
   },
   {
-    icon: BarChart,
-    title: "Analytics Integrado",
-    description: "Acompanhe abandono de carrinho, funil de conversão e métricas de pagamento em tempo real.",
+    icon: Shield,
+    gradient: "from-primary/80 to-secondary/80",
+    title: "Segurança Máxima",
+    description: "Proteção contra fraudes e compliance com padrões de segurança internacionais",
   },
   {
-    icon: Globe,
-    title: "Alcance Global",
-    description: "Suporte a múltiplas moedas e idiomas para expandir seu negócio além das fronteiras.",
+    icon: Zap,
+    gradient: "from-secondary/80 to-primary/80",
+    title: "Loading Rápido",
+    description: "Carregamento ultra-rápido para não perder vendas por lentidão",
   },
 ];
 
 export default function CheckoutPage() {
   return (
     <>
-      <ProductHero
-        badge="Checkout Customizável"
-        title={
-          <>
-            Checkout que{" "}
-            <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-              converte mais
-            </span>{" "}
-            e reflete sua marca
-          </>
-        }
-        description="Crie experiências de pagamento únicas com nosso checkout totalmente personalizável. Design flexível, múltiplos métodos e mobile first."
+      <ProductGradientHero
+        h1Line1="Checkout"
+        h1Span="Customizável"
+        description="Crie experiências de pagamento únicas com nosso checkout totalmente personalizável. Design flexível, múltiplos métodos de pagamento e otimização para conversão."
+        primaryBtnLabel="Criar Checkout"
+        secondaryBtn={{ kind: "button", label: "Ver exemplos" }}
+        cardIcon={ShoppingCart}
+        features={[
+          { icon: Palette, label: "Design flexível" },
+          { icon: CreditCard, label: "Múltiplos métodos" },
+          { icon: Smartphone, label: "Mobile first" },
+        ]}
       />
-      <ProductFeatures
-        title="Recursos e Funcionalidades"
-        description="Tudo para oferecer uma experiência de checkout de alta conversão, personalizada e confiável."
+      <ProductFeatureCards
+        title="Recursos Poderosos"
+        description="Tudo que você precisa para criar um checkout que converte mais e oferece a melhor experiência"
         cards={cards}
       />
-      <ProductCTA
-        title="Comece a vender mais hoje"
-        description="Configure seu checkout personalizado em minutos e veja sua taxa de conversão crescer."
+      <CheckoutCustomization />
+      <CheckoutPaymentMethods />
+      <SplitBenefits
+        title="Por que Escolher Nosso Checkout?"
+        advantages={[
+          "Interface intuitiva e user-friendly",
+          "Integração rápida via API ou SDK",
+          "Suporte completo a PWA",
+          "Analytics detalhados de conversão",
+          "Testes A/B integrados",
+          "Suporte técnico especializado",
+        ]}
+        metrics={[
+          { icon: Zap, value: "<2s", label: "Tempo médio de carregamento", colorVariant: "primary" },
+          { icon: Shield, value: "99,5%", label: "Disponibilidade garantida", colorVariant: "secondary" },
+        ]}
+      />
+      <ProductSolidCTA
+        title="Pronto para Aumentar suas Conversões?"
+        description="Crie um checkout personalizado que reflita sua marca e maximize suas vendas online."
+        btnLabel="Criar Checkout Agora"
       />
     </>
   );

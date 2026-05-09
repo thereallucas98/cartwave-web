@@ -1,28 +1,20 @@
-import { CircleCheckBig, DollarSign, Shield } from "lucide-react";
+import { type LucideIcon, CircleCheckBig } from "lucide-react";
+import { cn } from "@/utils";
 
-const advantages = [
-  "Redução de erros em repasses manuais",
-  "Escalabilidade para milhares de transações",
-  "Conformidade com regulações financeiras",
-  "Integração simples via API REST",
-  "Suporte a múltiplas moedas",
-  "Conciliação automática",
-];
+type Metric = {
+  icon: LucideIcon;
+  value: string;
+  label: string;
+  colorVariant: "primary" | "secondary";
+};
 
-const metrics = [
-  {
-    icon: DollarSign,
-    value: "100%",
-    label: "Automação nos repasses",
-  },
-  {
-    icon: Shield,
-    value: "Zero",
-    label: "Erros de conciliação",
-  },
-];
+type Props = {
+  title: string;
+  advantages: string[];
+  metrics: [Metric, Metric];
+};
 
-export function SplitBenefits() {
+export function SplitBenefits({ title, advantages, metrics }: Props) {
   return (
     <section className="bg-background py-24">
       <div className="container mx-auto px-6">
@@ -30,7 +22,7 @@ export function SplitBenefits() {
 
           <div>
             <h2 className="mb-6 text-3xl font-bold text-foreground md:text-4xl">
-              Benefícios do Split
+              {title}
             </h2>
             <div className="space-y-6">
               {advantages.map((text) => (
@@ -46,21 +38,39 @@ export function SplitBenefits() {
           </div>
 
           <div className="space-y-6">
-            {metrics.map((m) => (
-              <div
-                key={m.label}
-                className="rounded-lg border bg-card shadow-sm"
-              >
-                <div className="p-6 text-center">
-                  <m.icon
-                    className="mx-auto mb-4 h-12 w-12 text-primary"
-                    aria-hidden="true"
-                  />
-                  <div className="mb-2 text-2xl font-bold text-primary">{m.value}</div>
-                  <div className="text-muted-foreground">{m.label}</div>
+            {metrics.map((m) => {
+              const isPrimary = m.colorVariant === "primary";
+              return (
+                <div
+                  key={m.label}
+                  className={cn(
+                    "rounded-lg border bg-card shadow-sm",
+                    isPrimary
+                      ? "border-primary/20 bg-gradient-to-br from-primary/5 to-secondary/5"
+                      : "border-secondary/20 bg-gradient-to-br from-secondary/5 to-primary/5",
+                  )}
+                >
+                  <div className="p-6 text-center">
+                    <m.icon
+                      className={cn(
+                        "mx-auto mb-4 h-12 w-12",
+                        isPrimary ? "text-primary" : "text-secondary",
+                      )}
+                      aria-hidden="true"
+                    />
+                    <div
+                      className={cn(
+                        "mb-2 text-2xl font-bold",
+                        isPrimary ? "text-primary" : "text-secondary",
+                      )}
+                    >
+                      {m.value}
+                    </div>
+                    <div className="text-muted-foreground">{m.label}</div>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
         </div>
