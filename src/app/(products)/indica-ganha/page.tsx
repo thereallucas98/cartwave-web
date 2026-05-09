@@ -1,65 +1,88 @@
-import { Users, BarChart, Link, DollarSign, Bell, Award } from "lucide-react";
-import { ProductHero } from "@/components/product/ProductHero";
-import { ProductFeatures, type FeatureCard } from "@/components/product/ProductFeatures";
-import { ProductCTA } from "@/components/product/ProductCTA";
+import {
+  Users, UserPlus, DollarSign, ChartColumn,
+  Link, Target, Gift, TrendingUp,
+} from "lucide-react";
+import { ProductGradientHero } from "@/components/product/ProductGradientHero";
+import { ProductFeatureCards, type FeatureCardItem } from "@/components/product/ProductFeatureCards";
+import { ProductSteps } from "@/components/product/ProductSteps";
+import { IndicaGanhaAdvantages } from "@/components/product/IndicaGanhaAdvantages";
+import { ProductSolidCTA } from "@/components/product/ProductSolidCTA";
 
-const cards: FeatureCard[] = [
+const cards: FeatureCardItem[] = [
   {
-    icon: Users,
-    title: "Rede de Indicadores",
-    description: "Crie uma base de embaixadores da sua marca que indicam ativamente novos clientes.",
-  },
-  {
-    icon: BarChart,
-    title: "Dashboard Completo",
-    description: "Acompanhe indicações, conversões e comissões em um painel centralizado e intuitivo.",
-  },
-  {
-    icon: Link,
-    title: "Links Personalizados",
-    description: "Cada indicador recebe um link único e rastreável para compartilhar com sua rede.",
+    icon: ChartColumn,
+    gradient: "from-primary to-primary/80",
+    title: "Dashboard de Indicações",
+    description: "Acompanhe todas as indicações, conversões e performance em tempo real",
   },
   {
     icon: DollarSign,
+    gradient: "from-secondary to-secondary/80",
     title: "Comissões Automáticas",
-    description: "Pagamento automático de comissões assim que a indicação é convertida e validada.",
+    description: "Sistema automatizado de cálculo e pagamento de comissões por indicação",
   },
   {
-    icon: Bell,
-    title: "Notificações em Tempo Real",
-    description: "Indicadores recebem alertas instantâneos sobre o status de cada indicação.",
+    icon: Link,
+    gradient: "from-primary to-secondary",
+    title: "Links Personalizados",
+    description: "Gere links únicos de indicação personalizados para cada usuário",
   },
   {
-    icon: Award,
-    title: "Programa de Recompensas",
-    description: "Configure múltiplos tipos de recompensa: cashback, créditos, brindes e muito mais.",
+    icon: Target,
+    gradient: "from-secondary to-primary",
+    title: "Metas e Incentivos",
+    description: "Configure metas de indicação com recompensas progressivas",
+  },
+  {
+    icon: Gift,
+    gradient: "from-primary/80 to-secondary/80",
+    title: "Sistema de Recompensas",
+    description: "Múltiplos tipos de recompensas: dinheiro, créditos, bônus e prêmios",
+  },
+  {
+    icon: TrendingUp,
+    gradient: "from-secondary/80 to-primary/80",
+    title: "Relatórios Detalhados",
+    description: "Acesse relatórios completos de performance, ROI e evolução do programa de indicações",
   },
 ];
 
 export default function IndicaGanhaPage() {
   return (
     <>
-      <ProductHero
-        badge="Indique e Ganhe"
-        title={
-          <>
-            Transforme clientes em{" "}
-            <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-              promotores
-            </span>{" "}
-            do seu negócio
-          </>
-        }
-        description="Programa de indicação completo para crescer sua base de clientes organicamente. Automatize comissões e acompanhe resultados em tempo real."
+      <ProductGradientHero
+        h1Line1="Programa"
+        h1Span="Indique e Ganhe"
+        description="Cresça sua base de clientes organicamente com nosso programa de indicações completo. Transforme seus usuários em embaixadores da sua marca e gere receita através de indicações."
+        primaryBtnLabel="Implementar Programa"
+        secondaryBtn={{ kind: "button", label: "Ver demonstração" }}
+        cardIcon={Users}
+        features={[
+          { icon: UserPlus, label: "Crescimento orgânico" },
+          { icon: DollarSign, label: "Comissões automáticas" },
+          { icon: ChartColumn, label: "Analytics detalhados" },
+        ]}
       />
-      <ProductFeatures
-        title="Recursos e Funcionalidades"
-        description="Tudo para estruturar, escalar e gerenciar um programa de indicação eficiente e transparente."
+      <ProductFeatureCards
+        title="Funcionalidades Completas"
+        description="Tudo que você precisa para criar um programa de indicações eficiente e escalável"
         cards={cards}
       />
-      <ProductCTA
-        title="Ative seu programa de indicação"
-        description="Comece a crescer organicamente hoje. Configure em minutos e deixe seus clientes venderem por você."
+      <ProductSteps
+        title="Como Funciona"
+        description="Processo simples e eficiente em poucos passos"
+        steps={[
+          { number: "01", title: "Configuração", description: "Configure as regras do programa, comissões e recompensas" },
+          { number: "02", title: "Links Únicos", description: "Cada usuário recebe um link personalizado de indicação" },
+          { number: "03", title: "Compartilhamento", description: "Usuários compartilham seus links com amigos e contatos" },
+          { number: "04", title: "Recompensas", description: "Comissões são calculadas e pagas automaticamente" },
+        ]}
+      />
+      <IndicaGanhaAdvantages />
+      <ProductSolidCTA
+        title="Pronto para Acelerar seu Crescimento?"
+        description="Implemente nosso programa Indique e Ganhe e transforme seus usuários em promotores da sua marca."
+        btnLabel="Começar Programa"
       />
     </>
   );
