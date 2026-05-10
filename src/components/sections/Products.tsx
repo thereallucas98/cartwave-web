@@ -4,9 +4,7 @@ import {
   Users,
   ArrowUpDown,
   ShoppingCart,
-  ArrowRight,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { ProductCard, type ProductCardProps } from "@/components/ProductCard";
 import { AnimateIn } from "@/components/AnimateIn";
 
@@ -106,12 +104,6 @@ export function Products() {
           ))}
         </div>
 
-        <AnimateIn direction="up" className="mt-12 flex justify-center">
-          <Button size="lg">
-            Ver todas as soluções
-            <ArrowRight className="h-4 w-4" />
-          </Button>
-        </AnimateIn>
       </div>
     </section>
   );
