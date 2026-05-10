@@ -1,4 +1,5 @@
 import { CircleCheckBig } from "lucide-react";
+import { AnimateIn } from "@/components/AnimateIn";
 
 const advantages = [
   "Redução do CAC (Custo de Aquisição de Clientes)",
@@ -16,6 +17,7 @@ export function IndicaGanhaAdvantages() {
         <div className="grid items-center gap-12 lg:grid-cols-2">
 
           {/* left: H2 + advantage list — H2 inside the column, left-aligned */}
+          <AnimateIn direction="left">
           <div>
             <h2 className="mb-6 text-3xl font-bold text-foreground md:text-4xl">
               Vantagens do Programa
@@ -33,7 +35,10 @@ export function IndicaGanhaAdvantages() {
             </div>
           </div>
 
+          </AnimateIn>
+
           {/* right: 2 independent metric cards stacked */}
+          <AnimateIn direction="right">
           <div className="grid grid-cols-1 gap-6">
             <div className="rounded-lg border border-primary/20 bg-card bg-gradient-to-br from-primary/5 to-secondary/5 p-6 text-card-foreground shadow-sm">
               <div className="mb-2 text-center text-4xl font-bold text-primary">3x</div>
@@ -48,6 +53,7 @@ export function IndicaGanhaAdvantages() {
               </div>
             </div>
           </div>
+          </AnimateIn>
 
         </div>
       </div>

@@ -1,5 +1,6 @@
 import { ArrowRight, type LucideIcon } from "lucide-react";
 import { whatsappUrl } from "@/utils";
+import { AnimateIn } from "@/components/AnimateIn";
 
 type Feature = { icon: LucideIcon; label: string };
 
@@ -35,7 +36,7 @@ export function ProductGradientHero({
         <div className="grid items-center gap-12 lg:grid-cols-2">
 
           {/* left: text + buttons */}
-          <div>
+          <AnimateIn direction="left">
             <h1 className="mb-6 text-4xl font-bold text-foreground md:text-5xl">
               {h1Line1}
               <span className="block text-primary">{h1Span}</span>
@@ -66,10 +67,10 @@ export function ProductGradientHero({
                 </button>
               )}
             </div>
-          </div>
+          </AnimateIn>
 
           {/* right: gradient card */}
-          <div className="relative">
+          <AnimateIn direction="right">
             <div className="rounded-2xl bg-gradient-to-r from-primary to-secondary p-8 shadow-card">
               <CardIcon className="mb-4 h-16 w-16 text-white" aria-hidden="true" />
               <div className="space-y-4">
@@ -81,7 +82,7 @@ export function ProductGradientHero({
                 ))}
               </div>
             </div>
-          </div>
+          </AnimateIn>
 
         </div>
       </div>

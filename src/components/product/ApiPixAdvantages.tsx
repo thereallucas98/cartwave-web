@@ -1,4 +1,5 @@
 import { Clock, Shield, type LucideIcon } from "lucide-react";
+import { AnimateIn } from "@/components/AnimateIn";
 
 type Advantage = {
   icon: LucideIcon;
@@ -33,18 +34,21 @@ export function ApiPixAdvantages() {
     <section className="bg-muted/30 py-20">
       <div className="container mx-auto px-6">
 
-        <div className="mb-16 text-center">
-          <h2 className="mb-4 text-3xl font-bold text-foreground md:text-4xl">
-            Vantagens de integrar com a API da Cartwave
-          </h2>
-          <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
-            Por que desenvolvedores escolhem nossa API de Pix
-          </p>
-        </div>
+        <AnimateIn direction="up">
+          <div className="mb-16 text-center">
+            <h2 className="mb-4 text-3xl font-bold text-foreground md:text-4xl">
+              Vantagens de integrar com a API da Cartwave
+            </h2>
+            <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
+              Por que desenvolvedores escolhem nossa API de Pix
+            </p>
+          </div>
+        </AnimateIn>
 
         <div className="grid items-center gap-12 md:grid-cols-2">
 
           {/* left: advantage list */}
+          <AnimateIn direction="left">
           <div className="space-y-8">
             <div className="space-y-6">
               {advantages.map(({ icon: Icon, title, description }) => (
@@ -60,8 +64,10 @@ export function ApiPixAdvantages() {
               ))}
             </div>
           </div>
+          </AnimateIn>
 
           {/* right: stats card */}
+          <AnimateIn direction="right">
           <div className="relative">
             <div className="rounded-lg border bg-gradient-to-br from-primary/5 to-secondary/5 bg-card p-8 text-card-foreground shadow-sm">
               <div className="space-y-6">
@@ -85,6 +91,7 @@ export function ApiPixAdvantages() {
               </div>
             </div>
           </div>
+          </AnimateIn>
 
         </div>
       </div>

@@ -1,5 +1,6 @@
 import { type LucideIcon, CircleCheckBig } from "lucide-react";
 import { cn } from "@/utils";
+import { AnimateIn } from "@/components/AnimateIn";
 
 type Metric = {
   icon: LucideIcon;
@@ -20,7 +21,7 @@ export function SplitBenefits({ title, advantages, metrics }: Props) {
       <div className="container mx-auto px-6">
         <div className="grid items-center gap-12 lg:grid-cols-2">
 
-          <div>
+          <AnimateIn direction="left">
             <h2 className="mb-6 text-3xl font-bold text-foreground md:text-4xl">
               {title}
             </h2>
@@ -35,8 +36,9 @@ export function SplitBenefits({ title, advantages, metrics }: Props) {
                 </div>
               ))}
             </div>
-          </div>
+          </AnimateIn>
 
+          <AnimateIn direction="right">
           <div className="space-y-6">
             {metrics.map((m) => {
               const isPrimary = m.colorVariant === "primary";
@@ -72,6 +74,7 @@ export function SplitBenefits({ title, advantages, metrics }: Props) {
               );
             })}
           </div>
+          </AnimateIn>
 
         </div>
       </div>

@@ -1,4 +1,5 @@
 import { Download, Webhook, ExternalLink } from "lucide-react";
+import { AnimateIn } from "@/components/AnimateIn";
 import { buttonVariants } from "@/components/ui/button";
 import { cn, whatsappUrl } from "@/utils";
 import { EXTERNAL_URLS } from "@/constants";
@@ -11,18 +12,21 @@ export function ApiPixDocs() {
     <section className="bg-background py-20">
       <div className="container mx-auto px-6">
 
-        <div className="mb-16 text-center">
-          <h2 className="mb-4 text-3xl font-bold text-foreground md:text-4xl">
-            Documentação e Recursos
-          </h2>
-          <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
-            Tudo que você precisa para integrar nossa API de Pix
-          </p>
-        </div>
+        <AnimateIn direction="up">
+          <div className="mb-16 text-center">
+            <h2 className="mb-4 text-3xl font-bold text-foreground md:text-4xl">
+              Documentação e Recursos
+            </h2>
+            <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
+              Tudo que você precisa para integrar nossa API de Pix
+            </p>
+          </div>
+        </AnimateIn>
 
         <div className="grid gap-8 md:grid-cols-2">
 
           {/* Card 1 — Manual de Integração */}
+          <AnimateIn direction="left">
           <div className="rounded-lg border bg-card text-card-foreground shadow-sm transition-shadow hover:shadow-lg">
             <div className="flex flex-col space-y-1.5 p-6">
               <div className="flex items-center space-x-3">
@@ -47,8 +51,10 @@ export function ApiPixDocs() {
               </a>
             </div>
           </div>
+          </AnimateIn>
 
           {/* Card 2 — Referência da API */}
+          <AnimateIn direction="right">
           <div className="rounded-lg border bg-card text-card-foreground shadow-sm transition-shadow hover:shadow-lg">
             <div className="flex flex-col space-y-1.5 p-6">
               <div className="flex items-center space-x-3">
@@ -72,10 +78,12 @@ export function ApiPixDocs() {
               </a>
             </div>
           </div>
+          </AnimateIn>
 
         </div>
 
         {/* Support banner */}
+        <AnimateIn direction="up">
         <div className="mt-16 text-center">
           <div className="mx-auto max-w-4xl rounded-lg border bg-card bg-gradient-to-r from-primary/5 to-secondary/5 p-8 text-card-foreground shadow-sm">
             <div className="space-y-6">
@@ -112,6 +120,7 @@ export function ApiPixDocs() {
             </div>
           </div>
         </div>
+        </AnimateIn>
 
       </div>
     </section>

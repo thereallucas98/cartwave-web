@@ -1,4 +1,5 @@
 import { Settings } from "lucide-react";
+import { AnimateIn } from "@/components/AnimateIn";
 
 const items = [
   { title: "Branding Completo", description: "Logo, cores da marca, tipografia personalizada" },
@@ -14,6 +15,7 @@ export function CheckoutCustomization() {
       <div className="container mx-auto px-6">
         <div className="grid items-center gap-12 lg:grid-cols-2">
 
+          <AnimateIn direction="left">
           <div className="space-y-8">
             {items.map((item) => (
               <div key={item.title} className="flex gap-4">
@@ -27,7 +29,9 @@ export function CheckoutCustomization() {
               </div>
             ))}
           </div>
+          </AnimateIn>
 
+          <AnimateIn direction="right">
           <div className="relative">
             <div className="rounded-lg border bg-card text-card-foreground shadow-sm p-8 bg-gradient-to-br from-primary/5 to-secondary/5 border-primary/20">
               <div className="flex flex-col space-y-1.5 p-6">
@@ -51,6 +55,7 @@ export function CheckoutCustomization() {
               </div>
             </div>
           </div>
+          </AnimateIn>
 
         </div>
       </div>

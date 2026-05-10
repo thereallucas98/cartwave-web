@@ -1,10 +1,12 @@
 import { buttonVariants } from "@/components/ui/button";
 import { cn, whatsappUrl } from "@/utils";
+import { AnimateIn } from "@/components/AnimateIn";
 
 export function ApiPixCTA() {
   return (
     <section className="bg-gradient-to-r from-primary to-secondary py-20">
       <div className="container mx-auto px-6 text-center">
+        <AnimateIn direction="up">
         <div className="mx-auto max-w-3xl space-y-6">
 
           <h2 className="text-3xl font-bold text-white md:text-4xl">
@@ -36,6 +38,7 @@ export function ApiPixCTA() {
           </div>
 
         </div>
+        </AnimateIn>
       </div>
     </section>
   );

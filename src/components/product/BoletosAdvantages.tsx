@@ -1,4 +1,5 @@
 import { CircleCheckBig } from "lucide-react";
+import { AnimateIn } from "@/components/AnimateIn";
 
 const advantages = [
   "Maior conversão com dupla opção de pagamento",
@@ -13,18 +14,21 @@ export function BoletosAdvantages() {
     <section className="bg-gradient-to-b from-background to-accent py-24">
       <div className="container mx-auto px-6">
 
-        <div className="mb-16 text-center">
-          <h2 className="mb-4 text-3xl font-bold text-foreground md:text-4xl">
-            Vantagens da Nossa Solução
-          </h2>
-          <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
-            Maximize suas conversões e simplifique o processo de cobrança
-          </p>
-        </div>
+        <AnimateIn direction="up">
+          <div className="mb-16 text-center">
+            <h2 className="mb-4 text-3xl font-bold text-foreground md:text-4xl">
+              Vantagens da Nossa Solução
+            </h2>
+            <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
+              Maximize suas conversões e simplifique o processo de cobrança
+            </p>
+          </div>
+        </AnimateIn>
 
         <div className="grid items-center gap-12 lg:grid-cols-2">
 
           {/* left: advantage list */}
+          <AnimateIn direction="left">
           <div className="space-y-8">
             {advantages.map((text) => (
               <div key={text} className="flex items-start gap-4">
@@ -36,8 +40,10 @@ export function BoletosAdvantages() {
               </div>
             ))}
           </div>
+          </AnimateIn>
 
           {/* right: metrics card */}
+          <AnimateIn direction="right">
           <div className="relative">
             <div className="rounded-lg border border-primary/20 bg-card bg-gradient-to-br from-primary/5 to-secondary/5 p-8 text-card-foreground shadow-sm">
 
@@ -60,6 +66,7 @@ export function BoletosAdvantages() {
 
             </div>
           </div>
+          </AnimateIn>
 
         </div>
       </div>
