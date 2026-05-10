@@ -101,3 +101,16 @@
   opacity: 1;
   transform: none;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-hero-text,
+  .anim-hero-visual {
+    animation: none;
+  }
+
+  [data-animate] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

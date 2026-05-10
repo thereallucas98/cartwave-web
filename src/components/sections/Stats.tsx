@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { animate, useInView } from "framer-motion";
+import { animate, useInView, useReducedMotion } from "framer-motion";
 import { AnimateIn } from "@/components/AnimateIn";
 
 type StatData = {
@@ -22,9 +22,14 @@ const stats: StatData[] = [
 function CountStat({ num, suffix, prefix = "", decimals = 0, label }: StatData) {
   const ref = useRef<HTMLSpanElement | null>(null);
   const isInView = useInView(ref, { once: true });
+  const shouldReduce = useReducedMotion();
 
   useEffect(() => {
     if (!isInView) return;
+    if (shouldReduce) {
+      if (ref.current) ref.current.textContent = num.toFixed(decimals);
+      return;
+    }
     animate(0, num, {
       duration: 2.5,
       onUpdate(value) {
@@ -32,7 +37,7 @@ function CountStat({ num, suffix, prefix = "", decimals = 0, label }: StatData) 
         ref.current.textContent = value.toFixed(decimals);
       },
     });
-  }, [num, decimals, isInView]);
+  }, [num, decimals, isInView, shouldReduce]);
 
   return (
     <div className="flex flex-col items-center px-4 py-8 text-center">

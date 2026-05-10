@@ -1,5 +1,5 @@
 "use client";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { type IconType } from "react-icons";
 import {
   SiNike, Si3M, SiAbstract, SiShopify, SiAirtable,
@@ -9,10 +9,11 @@ import {
 } from "react-icons/si";
 
 function TranslateWrapper({ children, reverse }: { children: React.ReactNode; reverse?: boolean }) {
+  const shouldReduce = useReducedMotion();
   return (
     <motion.div
       initial={{ translateX: reverse ? "-100%" : "0%" }}
-      animate={{ translateX: reverse ? "0%" : "-100%" }}
+      animate={shouldReduce ? {} : { translateX: reverse ? "0%" : "-100%" }}
       transition={{ duration: 50, repeat: Infinity, ease: "linear" }}
       className="flex gap-4 px-2"
     >
