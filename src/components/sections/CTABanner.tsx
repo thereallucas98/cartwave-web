@@ -1,5 +1,5 @@
 import { ArrowRight, MessageCircle } from "lucide-react";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { AnimateIn } from "@/components/AnimateIn";
 import { cn, whatsappUrl } from "@/utils";
 

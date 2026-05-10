@@ -1,10 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { toast } from "sonner";
 import Link from "next/link";
 import { ArrowRight, MapPin, Phone, Mail, FileText } from "lucide-react";
 import { Logo } from "@/components/Logo";
 import { whatsappUrl } from "@/utils";
+import { newsletterSchema, type NewsletterFormData } from "@/lib/schemas";
 
 const productLinks = [
   { label: "API de Pix", href: "/api-pix" },
@@ -66,15 +69,19 @@ const socialLinks = [
 ];
 
 export function Footer() {
-  const [email, setEmail] = useState("");
-  const [submitted, setSubmitted] = useState(false);
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors, isSubmitting },
+  } = useForm<NewsletterFormData>({ resolver: zodResolver(newsletterSchema) });
 
-  function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    if (!email) return;
-    setSubmitted(true);
-    setEmail("");
-    setTimeout(() => setSubmitted(false), 3000);
+  async function onSubmit() {
+    await new Promise((r) => setTimeout(r, 400));
+    toast.success("Inscrição confirmada!", {
+      description: "Você receberá nossas atualizações em breve.",
+    });
+    reset();
   }
 
   return (
@@ -148,34 +155,33 @@ export function Footer() {
             <p className="text-sm text-white/80">
               Receba as últimas atualizações sobre nossos produtos e mercado
             </p>
-            <div className="space-y-3">
-              <form onSubmit={handleSubmit} className="flex space-x-2">
+            <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-2">
+              <div className="flex space-x-2">
                 <label htmlFor="newsletter-email" className="sr-only">
                   Seu e-mail
                 </label>
                 <input
                   id="newsletter-email"
                   type="email"
-                  required
                   placeholder="Seu e-mail"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+                  {...register("email")}
                   className="h-10 w-full rounded-md border border-white/20 bg-white/10 px-3 py-2 text-sm text-white placeholder:text-white/60 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
                 />
                 <button
                   type="submit"
+                  disabled={isSubmitting}
                   aria-label="Inscrever na newsletter"
-                  className="inline-flex h-9 cursor-pointer items-center justify-center rounded-md bg-primary px-3 text-sm font-medium text-white transition-all hover:bg-primary/90"
+                  className="inline-flex h-9 cursor-pointer items-center justify-center rounded-md bg-primary px-3 text-sm font-medium text-white transition-all hover:bg-primary/90 disabled:opacity-60"
                 >
                   <ArrowRight className="h-4 w-4" />
                 </button>
-              </form>
-              <p className="text-xs text-white/60" role="status" aria-live="polite">
-                {submitted
-                  ? "Inscrição recebida. Obrigado!"
-                  : "Não enviamos spam. Cancele a qualquer momento."}
-              </p>
-            </div>
+              </div>
+              {errors.email ? (
+                <p className="text-xs text-red-400" role="alert">{errors.email.message}</p>
+              ) : (
+                <p className="text-xs text-white/60">Não enviamos spam. Cancele a qualquer momento.</p>
+              )}
+            </form>
             <div className="flex space-x-4">
               {socialLinks.map(({ href, label, d }) => (
                 <a

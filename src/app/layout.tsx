@@ -1,12 +1,33 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { Toaster } from "sonner";
 import { Navbar } from "@/components/sections/Navbar";
 import { Footer } from "@/components/sections/Footer";
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://cartwave.com.br";
+const description =
+  "Instituição de Pagamento regulamentada. APIs de Pix, emissão de boletos, split de pagamentos e checkout customizável para escalar seu negócio.";
+
 export const metadata: Metadata = {
-  title: "Cartwave — Soluções de pagamento completas para empresas",
-  description:
-    "Instituição de Pagamento regulamentada. APIs de Pix, emissão de boletos, split de pagamentos e checkout customizável para escalar seu negócio.",
+  title: {
+    default: "Cartwave — Soluções de pagamento completas para empresas",
+    template: "%s | Cartwave",
+  },
+  description,
+  metadataBase: new URL(siteUrl),
+  openGraph: {
+    title: "Cartwave — Soluções de pagamento completas para empresas",
+    description,
+    url: siteUrl,
+    siteName: "Cartwave",
+    locale: "pt_BR",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Cartwave — Soluções de pagamento completas para empresas",
+    description,
+  },
 };
 
 export default function RootLayout({
@@ -20,6 +41,7 @@ export default function RootLayout({
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
+        <Toaster richColors position="bottom-right" />
       </body>
     </html>
   );

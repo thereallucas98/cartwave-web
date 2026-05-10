@@ -1,5 +1,5 @@
 import { ArrowRight, CircleCheckBig, MessageCircle } from "lucide-react";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { cn, whatsappUrl } from "@/utils";
 import { DashboardMockup } from "@/components/DashboardMockup";
 
