@@ -1,4 +1,11 @@
+import type { Metadata } from "next";
 import { Banknote, QrCode, Calendar, TrendingUp, Zap, Shield, CircleCheckBig } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Emissão de Boletos",
+  description:
+    "Gere boletos bancários com QR Code Pix integrado, vencimento flexível, juros automáticos e status em tempo real via webhooks. Maximize a conversão dos seus recebimentos.",
+};
 import { ProductGradientHero } from "@/components/product/ProductGradientHero";
 import { ProductFeatureCards, type FeatureCardItem } from "@/components/product/ProductFeatureCards";
 import { BoletosAdvantages } from "@/components/product/BoletosAdvantages";

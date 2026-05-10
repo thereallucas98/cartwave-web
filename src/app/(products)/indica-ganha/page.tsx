@@ -1,7 +1,14 @@
+import type { Metadata } from "next";
 import {
   Users, UserPlus, DollarSign, ChartColumn,
   Link, Target, Gift, TrendingUp,
 } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Indique e Ganhe",
+  description:
+    "Cresça sua base de clientes organicamente com nosso programa de indicações completo. Links personalizados, comissões automáticas e dashboard de performance em tempo real.",
+};
 import { whatsappUrl } from "@/utils";
 import { ProductGradientHero } from "@/components/product/ProductGradientHero";
 import { ProductFeatureCards, type FeatureCardItem } from "@/components/product/ProductFeatureCards";

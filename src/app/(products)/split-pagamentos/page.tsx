@@ -1,4 +1,11 @@
+import type { Metadata } from "next";
 import { Split, Calculator, Users, Settings, Clock, Shield, ChartColumn, DollarSign } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Split de Pagamentos",
+  description:
+    "Distribua valores automaticamente entre múltiplos destinatários com regras personalizadas. Ideal para marketplaces, franquias e plataformas que precisam automatizar repasses.",
+};
 import { whatsappUrl } from "@/utils";
 import { ProductGradientHero } from "@/components/product/ProductGradientHero";
 import { ProductFeatureCards, type FeatureCardItem } from "@/components/product/ProductFeatureCards";

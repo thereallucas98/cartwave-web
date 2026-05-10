@@ -1,4 +1,11 @@
+import type { Metadata } from "next";
 import { ShoppingCart, Palette, CreditCard, Smartphone, TrendingUp, Shield, Zap } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Checkout Customizável",
+  description:
+    "Crie experiências de pagamento únicas com design flexível, múltiplos métodos de pagamento, mobile first e otimização de conversão. Carregamento em menos de 2 segundos.",
+};
 import { whatsappUrl } from "@/utils";
 import { ProductGradientHero } from "@/components/product/ProductGradientHero";
 import { ProductFeatureCards, type FeatureCardItem } from "@/components/product/ProductFeatureCards";

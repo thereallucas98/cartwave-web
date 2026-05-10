@@ -1,4 +1,11 @@
+import type { Metadata } from "next";
 import { Zap, QrCode, Bell, Shield, BarChart, Code2 } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "API de Pix",
+  description:
+    "Processe pagamentos Pix em tempo real, 24/7, com QR Code dinâmico, webhooks instantâneos e a API mais robusta do mercado. Integração em minutos.",
+};
 import { ApiPixHero } from "@/components/product/ApiPixHero";
 import { ProductFeatures, type FeatureCard } from "@/components/product/ProductFeatures";
 import { ApiPixAdvantages } from "@/components/product/ApiPixAdvantages";
