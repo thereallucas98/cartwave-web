@@ -6,10 +6,10 @@ export const metadata: Metadata = {
   description:
     "Gere boletos bancários com QR Code Pix integrado, vencimento flexível, juros automáticos e status em tempo real via webhooks. Maximize a conversão dos seus recebimentos.",
 };
-import { ProductGradientHero } from "@/components/product/ProductGradientHero";
-import { ProductFeatureCards, type FeatureCardItem } from "@/components/product/ProductFeatureCards";
-import { BoletosAdvantages } from "@/components/product/BoletosAdvantages";
-import { ProductSolidCTA } from "@/components/product/ProductSolidCTA";
+import { ProductGradientHero } from "@/components/product/product-gradient-hero";
+import { ProductFeatureCards, type FeatureCardItem } from "@/components/product/product-feature-cards";
+import { BoletosAdvantages } from "@/components/product/boletos-advantages";
+import { ProductSolidCTA } from "@/components/product/product-solid-cta";
 import { whatsappUrl } from "@/utils";
 
 const cards: FeatureCardItem[] = [

@@ -1,7 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, it, expect, vi } from "vitest";
-import { Navbar } from "@/components/sections/Navbar";
+import { Navbar } from "@/components/sections/navbar";
 
 vi.mock("next/image", () => ({
   // eslint-disable-next-line @next/next/no-img-element

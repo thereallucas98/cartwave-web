@@ -1,5 +1,5 @@
-import { AnimateIn } from "@/components/AnimateIn";
-import { ScrollingLogos } from "@/components/ScrollingLogos";
+import { AnimateIn } from "@/components/animate-in";
+import { ScrollingLogos } from "@/components/scrolling-logos";
 
 export function TrustStrip() {
   return (

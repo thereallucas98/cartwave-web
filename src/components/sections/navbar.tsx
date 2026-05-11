@@ -3,10 +3,10 @@
 import { useState } from "react";
 import Link from "next/link";
 import { cn, whatsappUrl } from "@/utils";
-import { Logo } from "@/components/Logo";
+import { Logo } from "@/components/logo";
 import { buttonVariants } from "@/components/ui/button";
 import { EXTERNAL_URLS } from "@/constants";
-import { AnimatedHamburger } from "@/components/AnimatedHamburger";
+import { AnimatedHamburger } from "@/components/animated-hamburger";
 
 const links = [
   { href: "/", label: "Início" },

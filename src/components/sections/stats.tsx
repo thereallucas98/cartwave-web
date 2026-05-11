@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { animate, useInView, useReducedMotion } from "framer-motion";
-import { AnimateIn } from "@/components/AnimateIn";
+import { AnimateIn } from "@/components/animate-in";
 
 type StatData = {
   num: number;

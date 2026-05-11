@@ -5,8 +5,8 @@ import {
   ArrowUpDown,
   ShoppingCart,
 } from "lucide-react";
-import { ProductCard, type ProductCardProps } from "@/components/ProductCard";
-import { AnimateIn } from "@/components/AnimateIn";
+import { ProductCard, type ProductCardProps } from "@/components/product-card";
+import { AnimateIn } from "@/components/animate-in";
 
 const products: ProductCardProps[] = [
   {

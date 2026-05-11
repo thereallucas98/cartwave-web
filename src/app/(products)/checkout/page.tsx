@@ -7,12 +7,12 @@ export const metadata: Metadata = {
     "Crie experiências de pagamento únicas com design flexível, múltiplos métodos de pagamento, mobile first e otimização de conversão. Carregamento em menos de 2 segundos.",
 };
 import { whatsappUrl } from "@/utils";
-import { ProductGradientHero } from "@/components/product/ProductGradientHero";
-import { ProductFeatureCards, type FeatureCardItem } from "@/components/product/ProductFeatureCards";
-import { CheckoutCustomization } from "@/components/product/CheckoutCustomization";
-import { CheckoutPaymentMethods } from "@/components/product/CheckoutPaymentMethods";
-import { SplitBenefits } from "@/components/product/SplitBenefits";
-import { ProductSolidCTA } from "@/components/product/ProductSolidCTA";
+import { ProductGradientHero } from "@/components/product/product-gradient-hero";
+import { ProductFeatureCards, type FeatureCardItem } from "@/components/product/product-feature-cards";
+import { CheckoutCustomization } from "@/components/product/checkout-customization";
+import { CheckoutPaymentMethods } from "@/components/product/checkout-payment-methods";
+import { SplitBenefits } from "@/components/product/split-benefits";
+import { ProductSolidCTA } from "@/components/product/product-solid-cta";
 
 const cards: FeatureCardItem[] = [
   {

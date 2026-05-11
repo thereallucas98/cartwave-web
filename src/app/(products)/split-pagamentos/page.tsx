@@ -7,11 +7,11 @@ export const metadata: Metadata = {
     "Distribua valores automaticamente entre múltiplos destinatários com regras personalizadas. Ideal para marketplaces, franquias e plataformas que precisam automatizar repasses.",
 };
 import { whatsappUrl } from "@/utils";
-import { ProductGradientHero } from "@/components/product/ProductGradientHero";
-import { ProductFeatureCards, type FeatureCardItem } from "@/components/product/ProductFeatureCards";
-import { SplitUseCases } from "@/components/product/SplitUseCases";
-import { SplitBenefits } from "@/components/product/SplitBenefits";
-import { ProductSolidCTA } from "@/components/product/ProductSolidCTA";
+import { ProductGradientHero } from "@/components/product/product-gradient-hero";
+import { ProductFeatureCards, type FeatureCardItem } from "@/components/product/product-feature-cards";
+import { SplitUseCases } from "@/components/product/split-use-cases";
+import { SplitBenefits } from "@/components/product/split-benefits";
+import { ProductSolidCTA } from "@/components/product/product-solid-cta";
 
 const cards: FeatureCardItem[] = [
   {

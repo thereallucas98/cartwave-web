@@ -1,5 +1,5 @@
 import { Clock, Shield, type LucideIcon } from "lucide-react";
-import { AnimateIn } from "@/components/AnimateIn";
+import { AnimateIn } from "@/components/animate-in";
 
 type Advantage = {
   icon: LucideIcon;

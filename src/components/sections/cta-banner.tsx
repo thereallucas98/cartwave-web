@@ -1,6 +1,6 @@
 import { ArrowRight, MessageCircle } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
-import { AnimateIn } from "@/components/AnimateIn";
+import { AnimateIn } from "@/components/animate-in";
 import { cn, whatsappUrl } from "@/utils";
 
 const features = [

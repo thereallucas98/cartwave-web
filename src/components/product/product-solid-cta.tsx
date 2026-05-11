@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn, whatsappUrl } from "@/utils";
-import { AnimateIn } from "@/components/AnimateIn";
+import { AnimateIn } from "@/components/animate-in";
 
 type Props = {
   title: string;

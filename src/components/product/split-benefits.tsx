@@ -1,6 +1,6 @@
 import { type LucideIcon, CircleCheckBig } from "lucide-react";
 import { cn } from "@/utils";
-import { AnimateIn } from "@/components/AnimateIn";
+import { AnimateIn } from "@/components/animate-in";
 
 type Metric = {
   icon: LucideIcon;

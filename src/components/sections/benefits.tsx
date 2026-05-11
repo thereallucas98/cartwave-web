@@ -7,7 +7,7 @@ import {
   Clock,
   type LucideIcon,
 } from "lucide-react";
-import { AnimateIn } from "@/components/AnimateIn";
+import { AnimateIn } from "@/components/animate-in";
 
 type Benefit = {
   icon: LucideIcon;

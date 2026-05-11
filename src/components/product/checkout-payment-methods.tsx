@@ -1,4 +1,4 @@
-import { AnimateIn } from "@/components/AnimateIn";
+import { AnimateIn } from "@/components/animate-in";
 
 const methods = [
   { emoji: "🏦", title: "Pix", description: "Pagamento instantâneo 24/7" },

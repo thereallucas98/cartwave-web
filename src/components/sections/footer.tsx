@@ -5,7 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 import Link from "next/link";
 import { ArrowRight, MapPin, Phone, Mail, FileText } from "lucide-react";
-import { Logo } from "@/components/Logo";
+import { Logo } from "@/components/logo";
 import { whatsappUrl } from "@/utils";
 import { newsletterSchema, type NewsletterFormData } from "@/lib/schemas";
 

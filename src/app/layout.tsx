@@ -7,8 +7,8 @@ const inter = Inter({
   subsets: ["latin"],
   variable: "--font-sans",
 });
-import { Navbar } from "@/components/sections/Navbar";
-import { Footer } from "@/components/sections/Footer";
+import { Navbar } from "@/components/sections/navbar";
+import { Footer } from "@/components/sections/footer";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://cartwave.com.br";
 const description =

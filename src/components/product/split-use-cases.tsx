@@ -1,5 +1,5 @@
 import { Split, CircleCheckBig } from "lucide-react";
-import { AnimateIn } from "@/components/AnimateIn";
+import { AnimateIn } from "@/components/animate-in";
 
 const cases = [
   {

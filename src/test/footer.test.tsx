@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, it, expect, vi } from "vitest";
-import { Footer } from "@/components/sections/Footer";
+import { Footer } from "@/components/sections/footer";
 
 vi.mock("sonner", () => ({
   toast: {

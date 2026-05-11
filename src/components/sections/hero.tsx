@@ -1,7 +1,7 @@
 import { ArrowRight, CircleCheckBig, MessageCircle } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn, whatsappUrl } from "@/utils";
-import { DashboardMockup } from "@/components/DashboardMockup";
+import { DashboardMockup } from "@/components/dashboard-mockup";
 
 const checkpoints = [
   "Integração simples e rápida",

@@ -1,4 +1,4 @@
-import { AnimateIn } from "@/components/AnimateIn";
+import { AnimateIn } from "@/components/animate-in";
 
 type Step = {
   number: string;

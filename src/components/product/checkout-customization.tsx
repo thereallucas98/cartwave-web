@@ -1,5 +1,5 @@
 import { Settings } from "lucide-react";
-import { AnimateIn } from "@/components/AnimateIn";
+import { AnimateIn } from "@/components/animate-in";
 
 const items = [
   { title: "Branding Completo", description: "Logo, cores da marca, tipografia personalizada" },

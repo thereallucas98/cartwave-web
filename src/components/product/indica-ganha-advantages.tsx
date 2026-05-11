@@ -1,5 +1,5 @@
 import { CircleCheckBig } from "lucide-react";
-import { AnimateIn } from "@/components/AnimateIn";
+import { AnimateIn } from "@/components/animate-in";
 
 const advantages = [
   "Redução do CAC (Custo de Aquisição de Clientes)",

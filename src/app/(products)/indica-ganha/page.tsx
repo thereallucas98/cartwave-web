@@ -10,11 +10,11 @@ export const metadata: Metadata = {
     "Cresça sua base de clientes organicamente com nosso programa de indicações completo. Links personalizados, comissões automáticas e dashboard de performance em tempo real.",
 };
 import { whatsappUrl } from "@/utils";
-import { ProductGradientHero } from "@/components/product/ProductGradientHero";
-import { ProductFeatureCards, type FeatureCardItem } from "@/components/product/ProductFeatureCards";
-import { ProductSteps } from "@/components/product/ProductSteps";
-import { IndicaGanhaAdvantages } from "@/components/product/IndicaGanhaAdvantages";
-import { ProductSolidCTA } from "@/components/product/ProductSolidCTA";
+import { ProductGradientHero } from "@/components/product/product-gradient-hero";
+import { ProductFeatureCards, type FeatureCardItem } from "@/components/product/product-feature-cards";
+import { ProductSteps } from "@/components/product/product-steps";
+import { IndicaGanhaAdvantages } from "@/components/product/indica-ganha-advantages";
+import { ProductSolidCTA } from "@/components/product/product-solid-cta";
 
 const cards: FeatureCardItem[] = [
   {

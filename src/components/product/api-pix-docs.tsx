@@ -1,5 +1,5 @@
 import { Download, Webhook, ExternalLink } from "lucide-react";
-import { AnimateIn } from "@/components/AnimateIn";
+import { AnimateIn } from "@/components/animate-in";
 import { buttonVariants } from "@/components/ui/button";
 import { cn, whatsappUrl } from "@/utils";
 import { EXTERNAL_URLS } from "@/constants";

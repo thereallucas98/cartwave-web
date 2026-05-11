@@ -6,11 +6,11 @@ export const metadata: Metadata = {
   description:
     "Processe pagamentos Pix em tempo real, 24/7, com QR Code dinâmico, webhooks instantâneos e a API mais robusta do mercado. Integração em minutos.",
 };
-import { ApiPixHero } from "@/components/product/ApiPixHero";
-import { ProductFeatures, type FeatureCard } from "@/components/product/ProductFeatures";
-import { ApiPixAdvantages } from "@/components/product/ApiPixAdvantages";
-import { ApiPixDocs } from "@/components/product/ApiPixDocs";
-import { ApiPixCTA } from "@/components/product/ApiPixCTA";
+import { ApiPixHero } from "@/components/product/api-pix-hero";
+import { ProductFeatures, type FeatureCard } from "@/components/product/product-features";
+import { ApiPixAdvantages } from "@/components/product/api-pix-advantages";
+import { ApiPixDocs } from "@/components/product/api-pix-docs";
+import { ApiPixCTA } from "@/components/product/api-pix-cta";
 
 const cards: FeatureCard[] = [
   {
